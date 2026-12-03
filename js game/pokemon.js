@@ -2,11 +2,13 @@ class Selectors {
   constructor(name) {
     this.elHP = document.getElementById(`health-${name}`);
     this.elProgressbar = document.getElementById(`progressbar-${name}`);
+    this.elImg = document.getElementById(`img-${name}`);
+    this.elName = document.getElementById(`name-${name}`);
   }
 }
 
 class Pokemon extends Selectors {
-  constructor({ name, hp, type, selectors }) {
+  constructor({ name, hp, type, selectors, attacks = [], img }) {
     super(selectors);
 
     this.name = name;
@@ -15,19 +17,35 @@ class Pokemon extends Selectors {
       total: hp,
     };
     this.type = type;
+    this.attacks = attacks;
+    this.img = img;
+
+    if (this.elName) {
+      this.elName.innerText = this.name;
+    }
+
+    if (this.elImg && this.img) {
+      this.elImg.src = this.img;
+      this.elImg.alt = this.name;
+      this.elImg.onerror = () => {
+        this.elImg.src = `./assets/${this.name}.webp`;
+      };
+    }
 
     this.renderHP();
   }
 
   renderHPLife = () => {
     const { elHP, hp: { current, total } } = this;
+    if (!elHP) return;
     elHP.innerText = `${current} / ${total}`;
   };
 
   renderProgressbarHP = () => {
     const { elProgressbar, hp: { current, total } } = this;
-    const percent = (current / total) * 100;
+    if (!elProgressbar) return;
 
+    const percent = (current / total) * 100;
     elProgressbar.style.width = `${percent}%`;
     elProgressbar.classList.remove('low', 'critical');
 

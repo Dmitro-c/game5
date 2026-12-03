@@ -15,12 +15,16 @@
              title="Reset Game"
              src="./assets/Pokemon_logo.png"
              alt="Pokemon">
+        <div class="character-select-wrap" style="margin-top: 15px; display: flex; justify-content: center; gap: 10px; align-items: center;">
+            <select id="pokemon-select" class="button" style="padding: 8px 14px; font-size: 16px; cursor: pointer; height: auto;"></select>
+            <button id="btn-start-fight" class="button" style="padding: 8px 14px; font-size: 16px; height: auto;">Новый бой</button>
+        </div>
     </header>
     <div class="playground">
         <div class="pokemon character">
             <span class="lvl">Lv. 1</span>
 
-            <img src="./assets/Pikachu.webp" alt="Pikachu" class="sprite">
+            <img src="./assets/Pikachu.webp" alt="Pikachu" class="sprite" id="img-character">
 
             <div class="details">
                 <h2 class="name" id="name-character">
@@ -34,25 +38,13 @@
                 </div>
             </div>
         </div>
-		
-		
 
-		<div class="control" style="flex-direction: column; gap: 10px;">
-			<button class="button" id="btn-kick">
-				Thunder Jolt
-			</button>
-			<button class="button" id="btn-special">
-				Electro Ball
-			</button>
-			<div id="clicks-left" style="margin-top: 6px; font-weight: 600;">
-				Осталось кликов: 5
-			</div>
-		</div>
+        <div class="control" style="flex-direction: column; gap: 10px; height: auto; min-height: 260px;"></div>
 
         <div class="pokemon enemy">
             <span class="lvl">Lv. 1</span>
 
-            <img src="./assets/Charmander.webp" alt="Charmander" class="sprite">
+            <img src="./assets/Charmander.webp" alt="Charmander" class="sprite" id="img-enemy">
 
             <div class="details">
                 <h2 class="name" id="name-enemy">
